@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="g" x1="18" x2="164" y1="14" y2="166" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f06a8a"/>
+      <stop offset="1" stop-color="#7b61ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#g)"/>
+  <path fill="#fff8f3" d="M57 113c-13 0-24-8-24-19s11-20 24-20c4 0 8 1 12 2V42h67v24H90v39c0 11-15 18-33 18Z"/>
+  <text x="90" y="150" text-anchor="middle" font-size="32" font-weight="900" font-family="Arial, sans-serif" fill="#fff8f3">R&B</text>
+</svg>

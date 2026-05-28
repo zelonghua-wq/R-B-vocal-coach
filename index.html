@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6f3df4">
+    <meta name="description" content="R&B 声乐训练教练，围绕音准、节奏、腔体、混声、假声、riff/run、即兴与录音复盘建立循序渐进训练。">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="R&B声乐教练">
+    <title>R&B 声乐教练 - 训练、录音、反馈</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span>R&B</span>
+          <div>
+            <strong>R&B 声乐教练</strong>
+            <small>FOUNDATION · GROOVE · RUNS · STYLE</small>
+          </div>
+        </div>
+        <button class="ghost" id="openSettings">训练设置</button>
+      </nav>
+
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">从底层逻辑建立唱法</p>
+          <h1>不是模仿转音，<br>是训练出 <span>R&B 的控制力</span>。</h1>
+          <p class="lead">把 R&B 唱法拆成可训练的模块：声带闭合与气流、胸声/混声/假声切换、前置共鸣、蓝调音阶、切分节奏、melisma、ad-lib 和录音复盘。</p>
+          <div class="hero-actions">
+            <button class="primary" data-jump="diagnosis">先做声音诊断</button>
+            <button class="secondary" data-jump="today">开始今日训练</button>
+          </div>
+        </div>
+        <aside class="score-card">
+          <div class="score-top">
+            <span id="todayLabel">今天</span>
+            <b id="installState">PWA 可安装</b>
+          </div>
+          <div class="level-row">
+            <strong id="level">1</strong>
+            <div>
+              <span>R&B 控制等级</span>
+              <div class="bar"><i id="xpFill"></i></div>
+              <small><b id="xp">0</b>/100 XP</small>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <article><b id="streak">0</b><span>连续训练</span></article>
+            <article><b id="recordings">0</b><span>录音样本</span></article>
+            <article><b id="weakArea">音准</b><span>当前短板</span></article>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="panel" id="diagnosis">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">DIAGNOSIS</p>
+            <h2>R&B 声音诊断</h2>
+          </div>
+          <button class="secondary" id="saveDiagnosis">保存诊断</button>
+        </div>
+        <p class="hint">先定位问题，不急着上难度。R&B 的核心不是“多转”，而是稳定音高、细分节奏、可控音色和即兴语汇。</p>
+        <div class="diagnosis-grid" id="diagnosisGrid"></div>
+      </section>
+
+      <section class="panel logic-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">VOCAL LOGIC</p>
+            <h2>底层逻辑地图</h2>
+          </div>
+          <span class="pill">按顺序打地基</span>
+        </div>
+        <div class="logic-grid" id="logicGrid"></div>
+      </section>
+
+      <section class="panel" id="today">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TODAY'S PRACTICE</p>
+            <h2>今日循序训练</h2>
+          </div>
+          <div class="tabs" id="phaseTabs"></div>
+        </div>
+        <div class="practice-layout">
+          <div class="practice-list" id="practiceList"></div>
+          <aside class="coach-box">
+            <p class="eyebrow" id="activeType">选择一个训练</p>
+            <h3 id="activeName">今天先从稳定开始</h3>
+            <p id="activePrinciple">每一项练习都会告诉你它训练的底层机制、成功标准和纠正方法。</p>
+            <div class="timer" id="timer">00:00</div>
+            <div class="button-row">
+              <button class="primary" id="startTimer" disabled>开始</button>
+              <button class="secondary" id="finishTask" disabled>完成记录</button>
+            </div>
+            <label class="range-label">轻松度 <output id="easeOut">3</output>/5</label>
+            <input id="ease" type="range" min="1" max="5" value="3">
+            <div class="correction" id="correctionBox">如果出现疼、哑、挤、喉咙顶住，停止练习，回到轻声哼鸣或休息。</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel compare-panel" id="compare">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">RECORD & COMPARE</p>
+            <h2>录音对比与反馈</h2>
+          </div>
+          <button class="secondary" id="recordToggle">开始录音</button>
+        </div>
+        <div class="compare-grid">
+          <article class="record-box">
+            <h3>录一个训练样本</h3>
+            <p class="hint">建议每次录 20-40 秒：同一句歌词、同一段 riff 或同一个音阶。对比才会清楚。</p>
+            <select id="recordCategory">
+              <option value="pitch">音准/长音</option>
+              <option value="groove">节奏/切分</option>
+              <option value="register">胸声-混声-假声切换</option>
+              <option value="runs">Riff / Run</option>
+              <option value="song">整句歌曲表达</option>
+            </select>
+            <audio id="playback" controls hidden></audio>
+            <textarea id="recordNote" rows="4" placeholder="记录：哪一句不稳？哪里抢拍？哪个音色最像目标？"></textarea>
+          </article>
+          <article class="feedback-box">
+            <h3>自评维度</h3>
+            <div id="rubric"></div>
+            <button class="primary full" id="saveRecording">保存录音反馈</button>
+          </article>
+          <article class="feedback-box">
+            <h3>纠正建议</h3>
+            <p id="coachFeedback">保存诊断或录音后，这里会根据你的短板给出下一步训练。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel tools-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">R&B TOOLS</p>
+            <h2>训练工具</h2>
+          </div>
+          <button class="secondary" id="newRun">换一条 Riff</button>
+        </div>
+        <div class="tools-grid">
+          <article>
+            <h3>Riff 拆解</h3>
+            <p class="hint">先慢速唱准每个音，再变成 R&B 的滑连和重音。</p>
+            <div class="big-pattern" id="runPattern">1 · ♭3 · 4 · 5 · ♭7 · 5 · 4 · ♭3 · 1</div>
+            <p id="runMethod">步骤：说节奏 → 唱数字 → 唱元音 “ah” → 加歌词。</p>
+          </article>
+          <article>
+            <h3>蓝调/五声音阶语汇</h3>
+            <div class="big-pattern">1 · ♭3 · 4 · ♭5 · 5 · ♭7</div>
+            <p class="hint">R&B 即兴常从 blues scale、pentatonic、blue notes 发展，不是随机装饰。</p>
+          </article>
+          <article>
+            <h3>节奏目标</h3>
+            <div class="big-pattern">后半拍 · 切分 · 留白 · 呼吸点</div>
+            <p class="hint">先把歌词当鼓点说出来，再唱。R&B 的律动很多来自“晚一点”和“少一点”。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PRO SOURCES</p>
+            <h2>专业资料提取</h2>
+          </div>
+          <span class="pill">公开资料摘要，非原文复制</span>
+        </div>
+        <div class="source-grid" id="sourceGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">HISTORY</p>
+            <h2>训练历史</h2>
+          </div>
+          <div class="button-row">
+            <button class="ghost" id="exportData">导出记录</button>
+            <button class="danger" id="resetData">清空记录</button>
+          </div>
+        </div>
+        <div id="history" class="history">暂无记录。先做诊断或完成一项训练。</div>
+      </section>
+
+      <section class="panel install-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">MOBILE APP</p>
+            <h2>手机使用</h2>
+          </div>
+          <button class="primary" id="installApp" hidden>安装到设备</button>
+        </div>
+        <div class="install-grid">
+          <p><b>安卓：</b>用 Chrome/Edge 打开发布后的网址，菜单里点“安装应用”或“添加到主屏幕”。</p>
+          <p><b>iPhone：</b>用 Safari 打开网址，分享按钮里点“添加到主屏幕”。</p>
+          <p><b>注意：</b>手机不能直接打开电脑的 file:/// 地址，需要发布成网址或同 Wi-Fi 局域网访问。</p>
+        </div>
+        <div class="phone-url-card">
+          <span>当前可用网址</span>
+          <strong id="shareUrl">发布后这里会显示手机可打开的网址</strong>
+          <button class="secondary" id="copyUrl">复制网址</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="settingsDialog">
+      <form method="dialog" id="settingsForm">
+        <div class="dialog-head">
+          <h2>训练设置</h2>
+          <button class="close" value="cancel" aria-label="关闭">×</button>
+        </div>
+        <label>每日训练时长
+          <select id="goalMinutes">
+            <option value="20">20 分钟 · 保持手感</option>
+            <option value="35" selected>35 分钟 · 稳定进步</option>
+            <option value="50">50 分钟 · 系统训练</option>
+            <option value="75">75 分钟 · 深度打磨</option>
+          </select>
+        </label>
+        <label>当前重点
+          <select id="goalFocus">
+            <option value="foundation">底层发声</option>
+            <option value="groove">节奏律动</option>
+            <option value="register">混声/假声</option>
+            <option value="runs">转音 Riff/Run</option>
+            <option value="style">歌曲风格表达</option>
+          </select>
+        </label>
+        <button class="primary full" value="save" id="saveSettings">保存设置</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

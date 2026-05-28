@@ -1,0 +1,27 @@
+{
+  "name": "R&B 声乐教练 - 训练、录音、反馈",
+  "short_name": "R&B声乐教练",
+  "description": "以 R&B 唱法为核心，循序训练发声、节奏、声区、转音、风格和录音复盘。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#110d16",
+  "theme_color": "#6f3df4",
+  "lang": "zh-CN",
+  "categories": ["music", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
