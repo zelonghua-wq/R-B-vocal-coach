@@ -96,6 +96,10 @@
             <p class="eyebrow" id="activeType">选择一个训练</p>
             <h3 id="activeName">今天先从稳定开始</h3>
             <p id="activePrinciple">每一项练习都会告诉你它训练的底层机制、成功标准和纠正方法。</p>
+            <div class="demo-box" id="demoBox">
+              <strong>带练示范</strong>
+              <p>选择一个训练后，这里会出现口令、示范模式和跟练步骤。</p>
+            </div>
             <div class="timer" id="timer">00:00</div>
             <div class="button-row">
               <button class="primary" id="startTimer" disabled>开始</button>
@@ -105,6 +109,39 @@
             <input id="ease" type="range" min="1" max="5" value="3">
             <div class="correction" id="correctionBox">如果出现疼、哑、挤、喉咙顶住，停止练习，回到轻声哼鸣或休息。</div>
           </aside>
+        </div>
+      </section>
+
+      <section class="panel stats-panel" id="statistics">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TRAINING DATA</p>
+            <h2>训练统计与可视化</h2>
+          </div>
+          <div class="tabs compact-tabs" id="statsTabs">
+            <button class="active" data-stats-range="day">今日</button>
+            <button data-stats-range="week">本周</button>
+            <button data-stats-range="month">本月</button>
+            <button data-stats-range="all">全部</button>
+          </div>
+        </div>
+        <div class="stats-layout">
+          <article class="chart-card">
+            <h3 id="statsTitle">今日训练分布</h3>
+            <div class="pie-wrap">
+              <div class="pie-chart" id="pieChart"></div>
+              <div class="pie-center"><b id="rangeMinutes">0</b><span>分钟</span></div>
+            </div>
+            <div class="legend" id="chartLegend"></div>
+          </article>
+          <article class="chart-card">
+            <h3>时长趋势</h3>
+            <div class="bar-chart" id="barChart"></div>
+          </article>
+          <article class="chart-card">
+            <h3>训练后复盘</h3>
+            <div id="statsSummary" class="stats-summary">完成训练后会生成统计建议。</div>
+          </article>
         </div>
       </section>
 

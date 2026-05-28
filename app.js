@@ -6,6 +6,17 @@ if (new URLSearchParams(location.search).has("fresh")) {
 
 const state = loadState();
 
+const areaColors = {
+  foundation: "#f06a8a",
+  pitch: "#f4c76b",
+  groove: "#7b61ff",
+  register: "#79d7a2",
+  tone: "#66d9ef",
+  runs: "#ff9f6e",
+  style: "#c084fc",
+  song: "#a3e635"
+};
+
 const diagnosisItems = [
   ["pitch", "音准稳定", "长音是否漂、riff 慢速是否每个音都准。"],
   ["groove", "节奏律动", "是否能把歌词放在后半拍、切分和留白里。"],
@@ -30,9 +41,9 @@ const phases = [
     name: "1 地基",
     goal: "建立不伤嗓的声带闭合、气流和音准。",
     tasks: [
-      task("SOVT 半闭合热身", "foundation", 6, "用唇颤音、吸管音或轻哼做 5 度滑音。", "训练气流和声带闭合的平衡，降低挤压。", "声音轻、不断、喉咙不顶。", "如果漏气多，音量减半；如果挤，改成闭口哼。"),
-      task("长音中心点", "pitch", 7, "选舒适音，唱 8 秒，听音头、音中、音尾是否漂。", "R&B 装饰前先要有稳定中心音。", "音头不冲、尾音不塌。", "尾音低：少放气；音头尖：先无声吸气再轻起。"),
-      task("说话感五声音阶", "foundation", 7, "用 “yeah / no / baby” 唱 1-2-3-5-6-5-3-2-1。", "把唱歌连接到自然语音，避免假大空。", "像说话一样清楚，但有音高。", "太白：加一点连贯元音；太压：降低音量。")
+      task("SOVT 半闭合热身", "foundation", 6, "用唇颤音、吸管音或轻哼做 5 度滑音。", "训练气流和声带闭合的平衡，降低挤压。", "声音轻、不断、喉咙不顶。", "如果漏气多，音量减半；如果挤，改成闭口哼。", "老师口令：先闭嘴轻哼 ng，像鼻腔前面有一点震动；再做低-中-低滑音。示范节奏：3 秒上滑，3 秒下滑，中间不断气。", ["30 秒：只做轻哼找震动", "2 分钟：ng 滑音 5 组", "2 分钟：唇颤音滑音 5 组", "1 分钟：回到轻哼，确认喉咙不累"]),
+      task("长音中心点", "pitch", 7, "选舒适音，唱 8 秒，听音头、音中、音尾是否漂。", "R&B 装饰前先要有稳定中心音。", "音头不冲、尾音不塌。", "尾音低：少放气；音头尖：先无声吸气再轻起。", "老师口令：先在心里听到目标音，再用很小的音量唱 ma。音头像轻轻放上去，不要冲出来。示范：ma——保持 8 秒，最后 1 秒不要掉。", ["1 分钟：找舒适音，不追高", "3 分钟：每个长音 8 秒，休息 4 秒", "2 分钟：录一条回听音尾", "1 分钟：把最稳的一次再唱三遍"]),
+      task("说话感五声音阶", "foundation", 7, "用 “yeah / no / baby” 唱 1-2-3-5-6-5-3-2-1。", "把唱歌连接到自然语音，避免假大空。", "像说话一样清楚，但有音高。", "太白：加一点连贯元音；太压：降低音量。", "老师口令：先像聊天一样说 yeah，再把它放到音阶上。不要做美声腔，保持 R&B 的亲近说话感。示范：yeah-yeah-yeah，重音轻放在 1 和 5。", ["1 分钟：说 yeah/no/baby", "2 分钟：只唱 1-2-3-5-6", "2 分钟：完整上下行", "2 分钟：换成一句歌词"])
     ]
   },
   {
@@ -40,9 +51,9 @@ const phases = [
     name: "2 律动",
     goal: "建立 R&B 的节奏位置和呼吸组织。",
     tasks: [
-      task("歌词当鼓说", "groove", 6, "选一句歌词，只说不唱，把重音放在 2、4 拍和后半拍。", "R&B phrasing 先是节奏，再是旋律。", "不用旋律也有 groove。", "抢拍：先拍手打 2、4，再说词。"),
-      task("切分呼吸点", "groove", 8, "同一句唱三遍：正拍、后半拍、加入一个停顿。", "训练 syncopation 和空间感。", "每次版本都稳，不乱赶。", "气不够：删一个装饰音，保留重音。"),
-      task("慢速 12/8 摇摆", "groove", 8, "把一句旋律放进三连感里，保持轻微摇摆。", "很多 soul/R&B ballad 依赖 6/8、12/8 的内部律动。", "三连感均匀，字不挤。", "唱不稳：先用 da-da-da 说节奏。")
+      task("歌词当鼓说", "groove", 6, "选一句歌词，只说不唱，把重音放在 2、4 拍和后半拍。", "R&B phrasing 先是节奏，再是旋律。", "不用旋律也有 groove。", "抢拍：先拍手打 2、4，再说词。", "老师口令：先不要唱。手打 2、4 拍，嘴巴像鼓一样说歌词。示范：把关键词稍微往后放半拍，形成 relaxed pocket。", ["1 分钟：只拍 2、4", "2 分钟：歌词按正拍说", "2 分钟：关键词后移半拍", "1 分钟：保持后移再轻声唱"]),
+      task("切分呼吸点", "groove", 8, "同一句唱三遍：正拍、后半拍、加入一个停顿。", "训练 syncopation 和空间感。", "每次版本都稳，不乱赶。", "气不够：删一个装饰音，保留重音。", "老师口令：R&B 不是每个空都填满。示范一遍正拍，一遍把第二个词往后放，一遍在句尾前留半拍空白。", ["2 分钟：正拍版本", "2 分钟：后半拍版本", "2 分钟：加入停顿", "2 分钟：三版录音对比"]),
+      task("慢速 12/8 摇摆", "groove", 8, "把一句旋律放进三连感里，保持轻微摇摆。", "很多 soul/R&B ballad 依赖 6/8、12/8 的内部律动。", "三连感均匀，字不挤。", "唱不稳：先用 da-da-da 说节奏。", "老师口令：心里数 one-trip-let, two-trip-let。不要唱直八分，像身体轻轻晃。示范：da-da-da 先说，再换歌词。", ["2 分钟：只说 da-da-da", "2 分钟：歌词跟三连说", "2 分钟：加旋律", "2 分钟：录一句检查是否变直"])
     ]
   },
   {
@@ -50,9 +61,9 @@ const phases = [
     name: "3 声区",
     goal: "连接胸声、混声、假声和轻重音色。",
     tasks: [
-      task("胸声到混声滑连", "register", 8, "用 “mum” 从舒适中音滑到高一点再回落。", "让 Mode 1 的说话感逐步变轻，不用喊。", "音色连贯，喉咙无硬顶。", "高处紧：改小声、改窄元音。"),
-      task("假声落点", "register", 7, "用 “hoo” 轻唱 5-3-1，再接一句歌词。", "R&B 常用 falsetto 作为颜色，而不是逃避高音。", "假声清楚、气息不散。", "太虚：先闭口哼，再打开到 hoo。"),
-      task("气声到清声", "tone", 8, "一句歌词先气声，再清声，再 50% 气声。", "训练 vocal texture 的可控比例。", "不是漏气失控，而是有意选择。", "嗓子干：减少气声比例，补水休息。")
+      task("胸声到混声滑连", "register", 8, "用 “mum” 从舒适中音滑到高一点再回落。", "让 Mode 1 的说话感逐步变轻，不用喊。", "音色连贯，喉咙无硬顶。", "高处紧：改小声、改窄元音。", "老师口令：mum 像带一点哭腔的轻说话，不要越高越喊。示范：低处有说话感，高处自动变轻，回来仍然连贯。", ["2 分钟：低音 mum 找说话感", "2 分钟：三度滑音", "2 分钟：五度滑音", "2 分钟：把音量降到 60% 再做"]),
+      task("假声落点", "register", 7, "用 “hoo” 轻唱 5-3-1，再接一句歌词。", "R&B 常用 falsetto 作为颜色，而不是逃避高音。", "假声清楚、气息不散。", "太虚：先闭口哼，再打开到 hoo。", "老师口令：hoo 像轻轻吹热气，但声线要集中。示范：hoo 5-3-1，最后落到歌词第一个字，不要突然断层。", ["1 分钟：闭口哼高位置", "2 分钟：hoo 5-3-1", "2 分钟：接一个歌词字", "2 分钟：清声和假声交替"]),
+      task("气声到清声", "tone", 8, "一句歌词先气声，再清声，再 50% 气声。", "训练 vocal texture 的可控比例。", "不是漏气失控，而是有意选择。", "嗓子干：减少气声比例，补水休息。", "老师口令：气声不是塌掉，是有边缘的轻声。示范：第一遍 80% 气，第二遍清声，第三遍一半气一半清。", ["2 分钟：同一句气声", "2 分钟：同一句清声", "2 分钟：50% 混合", "2 分钟：回听哪版最像 R&B"])
     ]
   },
   {
@@ -60,9 +71,9 @@ const phases = [
     name: "4 转音",
     goal: "把 riff/run 拆成音高、节奏、元音和速度。",
     tasks: [
-      task("三音 mordent", "runs", 6, "练 3-2-1、5-6-5、♭3-4-♭3，先 60 BPM。", "短装饰音是长 run 的基础积木。", "每个音听得见，不糊成一团。", "糊：只唱数字，不加歌词。"),
-      task("五声音阶 run", "runs", 9, "唱 1-2-3-5-6-5-3-2-1，从慢到快。", "用 pentatonic 建立 R&B 常见旋律路径。", "提速后音准仍清楚。", "快了乱：回到 70% 速度，连续三次准再加速。"),
-      task("歌词单音节 melisma", "runs", 8, "把一个词拉成 4-6 个音，保持同一个元音。", "melisma 是一个音节上的音高运动。", "元音稳定，节奏有方向。", "元音散：先用 ah，最后再换歌词。")
+      task("三音 mordent", "runs", 6, "练 3-2-1、5-6-5、♭3-4-♭3，先 60 BPM。", "短装饰音是长 run 的基础积木。", "每个音听得见，不糊成一团。", "糊：只唱数字，不加歌词。", "老师口令：先像钢琴一样颗粒清楚，再逐渐连起来。示范：3-2-1 先断唱，再用 ah 连唱，最后放到 baby 的 ba 上。", ["2 分钟：数字断唱", "2 分钟：ah 连唱", "1 分钟：放到一个音节", "1 分钟：录音检查是否糊"]),
+      task("五声音阶 run", "runs", 9, "唱 1-2-3-5-6-5-3-2-1，从慢到快。", "用 pentatonic 建立 R&B 常见旋律路径。", "提速后音准仍清楚。", "快了乱：回到 70% 速度，连续三次准再加速。", "老师口令：run 的速度来自路径熟，不来自硬甩喉咙。示范：60 BPM 唱准三遍，再到 70 BPM。每个音都要被听见。", ["2 分钟：60 BPM 数字", "2 分钟：70 BPM 数字", "2 分钟：ah 元音", "2 分钟：加歌词", "1 分钟：记录最高稳定速度"]),
+      task("歌词单音节 melisma", "runs", 8, "把一个词拉成 4-6 个音，保持同一个元音。", "melisma 是一个音节上的音高运动。", "元音稳定，节奏有方向。", "元音散：先用 ah，最后再换歌词。", "老师口令：只允许一个元音，不要每个音都换嘴型。示范：love 的 o 上唱 1-2-3-2-1，嘴型保持。", ["2 分钟：只用 ah", "2 分钟：换成 love 的元音", "2 分钟：加节奏重音", "2 分钟：录音对比元音是否散"])
     ]
   },
   {
@@ -70,9 +81,9 @@ const phases = [
     name: "5 歌曲",
     goal: "把技巧整合进歌曲表达和即兴。",
     tasks: [
-      task("原句三层表达", "style", 8, "同一句唱三版：平直、带切分、加一个轻 run。", "技巧必须服务歌词，而不是盖住歌词。", "三版情绪不同但旋律清楚。", "太满：删掉一半装饰，只留最有效的。"),
-      task("Call & Response", "style", 8, "主句后加一句短回应，可以是 yeah/no/oh。", "R&B 与 gospel/blues 都重视回应式即兴。", "回应像对话，不抢主句。", "回应太长：限制在 2 秒内。"),
-      task("录音复盘", "style", 10, "录 30 秒，标出最稳一句和最需要修的一句。", "专业训练靠可复盘样本，而不是凭感觉。", "能说出具体问题。", "只说“不好听”不够，要定位音准/节奏/声区/音色。")
+      task("原句三层表达", "style", 8, "同一句唱三版：平直、带切分、加一个轻 run。", "技巧必须服务歌词，而不是盖住歌词。", "三版情绪不同但旋律清楚。", "太满：删掉一半装饰，只留最有效的。", "老师口令：先唱干净版本，再加律动，最后只加一个小装饰。示范重点：装饰必须强调歌词情绪。", ["2 分钟：平直版本", "2 分钟：切分版本", "2 分钟：一个轻 run", "2 分钟：选最有表达力的一版"]),
+      task("Call & Response", "style", 8, "主句后加一句短回应，可以是 yeah/no/oh。", "R&B 与 gospel/blues 都重视回应式即兴。", "回应像对话，不抢主句。", "回应太长：限制在 2 秒内。", "老师口令：主句像提问，回应像心里的回答。示范：主句结束后留半拍，再用 yeah 或 oh 做 2 秒回应。", ["2 分钟：只唱主句", "2 分钟：说回应词", "2 分钟：唱回应旋律", "2 分钟：录主句+回应"]),
+      task("录音复盘", "style", 10, "录 30 秒，标出最稳一句和最需要修的一句。", "专业训练靠可复盘样本，而不是凭感觉。", "能说出具体问题。", "只说“不好听”不够，要定位音准/节奏/声区/音色。", "老师口令：听录音时只判断三件事：准不准、稳不稳、有无 R&B 的 pocket。不要马上否定嗓音本身。", ["2 分钟：录 30 秒", "3 分钟：标出最稳一句", "3 分钟：标出最需要修的一句", "2 分钟：写下一条明天要改的点"])
     ]
   }
 ];
@@ -146,6 +157,7 @@ function init() {
   renderPhaseTabs();
   setPhase(activePhase);
   renderStats();
+  renderTrainingAnalytics();
   renderHistory();
   bindEvents();
 }
@@ -162,6 +174,7 @@ function bindEvents() {
   $("#ease").addEventListener("input", () => $("#easeOut").value = $("#ease").value);
   $("#recordToggle").addEventListener("click", toggleRecording);
   $("#saveRecording").addEventListener("click", saveRecording);
+  $("#statsTabs").addEventListener("click", switchStatsRange);
   $("#newRun").addEventListener("click", newRun);
   $("#exportData").addEventListener("click", exportData);
   $("#resetData").addEventListener("click", resetData);
@@ -172,8 +185,8 @@ function bindEvents() {
   updateShareUrl();
 }
 
-function task(name, area, minutes, exercise, principle, success, correction) {
-  return { name, area, minutes, exercise, principle, success, correction };
+function task(name, area, minutes, exercise, principle, success, correction, demo, steps) {
+  return { name, area, minutes, exercise, principle, success, correction, demo, steps };
 }
 
 function renderDiagnosis() {
@@ -258,6 +271,11 @@ function selectTask(item, button) {
   $("#activeType").textContent = areaName(item.area);
   $("#activeName").textContent = item.name;
   $("#activePrinciple").textContent = `底层机制：${item.principle} 成功标准：${item.success}`;
+  $("#demoBox").innerHTML = `
+    <strong>带练示范</strong>
+    <p>${item.demo}</p>
+    <ol>${item.steps.map((step) => `<li>${step}</li>`).join("")}</ol>
+  `;
   $("#correctionBox").textContent = `纠正：${item.correction}`;
   $("#startTimer").disabled = false;
   $("#finishTask").disabled = false;
@@ -308,8 +326,10 @@ function finishTask() {
   $("#activeName").textContent = "已记录，继续下一项";
   setPhase(activePhase);
   renderStats();
+  renderTrainingAnalytics();
   renderHistory();
   updateCoachFeedback();
+  document.querySelector("#statistics").scrollIntoView({ behavior: "smooth", block: "start" });
   toast("训练已记录");
 }
 
@@ -320,6 +340,7 @@ function saveDiagnosis() {
   state.xp += 10;
   saveState();
   renderStats();
+  renderTrainingAnalytics();
   updateCoachFeedback();
   toast("诊断已保存");
 }
@@ -365,6 +386,7 @@ function saveRecording() {
   $("#recordNote").value = "";
   saveState();
   renderStats();
+  renderTrainingAnalytics();
   renderHistory();
   updateCoachFeedback();
   toast("录音反馈已保存");
@@ -392,6 +414,158 @@ function renderStats() {
   $("#recordings").textContent = state.recordings.length;
   $("#streak").textContent = streakDays();
   $("#weakArea").textContent = areaName(weakestArea());
+}
+
+function switchStatsRange(event) {
+  if (!event.target.matches("[data-stats-range]")) return;
+  document.querySelectorAll("[data-stats-range]").forEach((button) => {
+    button.classList.toggle("active", button === event.target);
+  });
+  renderTrainingAnalytics(event.target.dataset.statsRange);
+}
+
+function renderTrainingAnalytics(range = activeStatsRange()) {
+  const sessions = sessionsInRange(range);
+  const total = sessions.reduce((sum, item) => sum + item.minutes, 0);
+  const byArea = groupMinutesByArea(sessions);
+  const title = ({ day: "今日训练分布", week: "本周训练分布", month: "本月训练分布", all: "全部训练分布" })[range];
+  $("#statsTitle").textContent = title;
+  $("#rangeMinutes").textContent = total;
+  renderPie(byArea, total);
+  renderBars(range);
+  renderStatsSummary(range, sessions, byArea, total);
+}
+
+function activeStatsRange() {
+  return document.querySelector("[data-stats-range].active")?.dataset.statsRange || "day";
+}
+
+function sessionsInRange(range) {
+  const now = new Date();
+  const start = new Date(now);
+  if (range === "day") {
+    start.setHours(0, 0, 0, 0);
+  } else if (range === "week") {
+    const day = now.getDay() || 7;
+    start.setDate(now.getDate() - day + 1);
+    start.setHours(0, 0, 0, 0);
+  } else if (range === "month") {
+    start.setDate(1);
+    start.setHours(0, 0, 0, 0);
+  } else {
+    return [...state.sessions];
+  }
+  return state.sessions.filter((item) => item.ts >= start.getTime());
+}
+
+function groupMinutesByArea(sessions) {
+  return sessions.reduce((acc, item) => {
+    acc[item.area] = (acc[item.area] || 0) + item.minutes;
+    return acc;
+  }, {});
+}
+
+function renderPie(byArea, total) {
+  const entries = Object.entries(byArea).filter(([, minutes]) => minutes > 0);
+  if (!entries.length) {
+    $("#pieChart").style.background = "rgba(255,255,255,.08)";
+    $("#chartLegend").innerHTML = "<span>暂无训练记录</span>";
+    return;
+  }
+  let cursor = 0;
+  const parts = entries.map(([area, minutes]) => {
+    const start = cursor;
+    const end = cursor + (minutes / total) * 100;
+    cursor = end;
+    return `${areaColors[area] || "#fff"} ${start}% ${end}%`;
+  });
+  $("#pieChart").style.background = `conic-gradient(${parts.join(", ")})`;
+  $("#chartLegend").innerHTML = entries.map(([area, minutes]) => `
+    <span><i style="background:${areaColors[area] || "#fff"}"></i>${areaName(area)} · ${minutes} 分钟</span>
+  `).join("");
+}
+
+function renderBars(range) {
+  const buckets = buildTimeBuckets(range);
+  const max = Math.max(1, ...buckets.map((item) => item.minutes));
+  $("#barChart").innerHTML = buckets.map((item) => `
+    <div class="bar-item">
+      <div class="bar-column" style="height:${Math.max(6, item.minutes / max * 130)}px"><span>${item.minutes}</span></div>
+      <small>${item.label}</small>
+    </div>
+  `).join("");
+}
+
+function buildTimeBuckets(range) {
+  const now = new Date();
+  if (range === "day") {
+    return Array.from({ length: 7 }, (_, index) => {
+      const day = new Date(now);
+      day.setDate(now.getDate() - (6 - index));
+      return bucketForDate(day, `${day.getMonth() + 1}/${day.getDate()}`);
+    });
+  }
+  if (range === "week") {
+    const day = now.getDay() || 7;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - day + 1);
+    return Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(monday);
+      date.setDate(monday.getDate() + index);
+      return bucketForDate(date, ["一", "二", "三", "四", "五", "六", "日"][index]);
+    });
+  }
+  if (range === "month") {
+    const weeks = [0, 1, 2, 3, 4].map((week) => ({ label: `第${week + 1}周`, minutes: 0 }));
+    state.sessions.forEach((item) => {
+      const date = new Date(item.ts);
+      if (date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth()) {
+        const weekIndex = Math.min(4, Math.floor((date.getDate() - 1) / 7));
+        weeks[weekIndex].minutes += item.minutes;
+      }
+    });
+    return weeks;
+  }
+  const months = Array.from({ length: 6 }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth() - (5 - index), 1);
+    return { date, label: `${date.getMonth() + 1}月`, minutes: 0 };
+  });
+  state.sessions.forEach((item) => {
+    const date = new Date(item.ts);
+    const bucket = months.find((month) => month.date.getFullYear() === date.getFullYear() && month.date.getMonth() === date.getMonth());
+    if (bucket) bucket.minutes += item.minutes;
+  });
+  return months;
+}
+
+function bucketForDate(date, label) {
+  const key = formatDate(date);
+  const minutes = state.sessions.filter((item) => item.date === key).reduce((sum, item) => sum + item.minutes, 0);
+  return { label, minutes };
+}
+
+function renderStatsSummary(range, sessions, byArea, total) {
+  if (!sessions.length) {
+    $("#statsSummary").innerHTML = "还没有这个周期的训练记录。完成一项训练后，这里会显示训练时长、重点分布和下一步建议。";
+    return;
+  }
+  const topArea = Object.entries(byArea).sort((a, b) => b[1] - a[1])[0];
+  const avgEase = (sessions.reduce((sum, item) => sum + item.ease, 0) / sessions.length).toFixed(1);
+  const rangeLabel = ({ day: "今天", week: "本周", month: "本月", all: "累计" })[range];
+  $("#statsSummary").innerHTML = `
+    <p><b>${rangeLabel}总时长：</b>${total} 分钟</p>
+    <p><b>训练次数：</b>${sessions.length} 次</p>
+    <p><b>最多练习：</b>${areaName(topArea[0])} · ${topArea[1]} 分钟</p>
+    <p><b>平均轻松度：</b>${avgEase}/5</p>
+    <p><b>建议：</b>${nextStatsSuggestion(byArea, avgEase)}</p>
+  `;
+}
+
+function nextStatsSuggestion(byArea, avgEase) {
+  const areas = ["foundation", "pitch", "groove", "register", "tone", "runs", "style"];
+  const least = areas.sort((a, b) => (byArea[a] || 0) - (byArea[b] || 0))[0];
+  if (Number(avgEase) <= 2.4) return "轻松度偏低，下一次把音量、音高或速度降低，优先保证不挤不累。";
+  return `下一次可以补一点「${areaName(least)}」，让 R&B 能力不要只偏向某一个模块。`;
 }
 
 function renderHistory() {
@@ -457,6 +631,7 @@ function resetData() {
   renderDiagnosis();
   setPhase(state.settings.focus);
   renderStats();
+  renderTrainingAnalytics();
   renderHistory();
   updateCoachFeedback();
   toast("记录已清空");
